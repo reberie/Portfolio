@@ -32,7 +32,16 @@ export default function ScrollReveal() {
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     );
 
-    els.forEach((el) => observer.observe(el));
+    els.forEach((el) => {
+      if (el.classList.contains('stagger')) {
+        // Keep the 50ms spacing but start the last item within 500ms even for long lists.
+        const step = Math.min(50, 500 / el.childElementCount);
+        el.querySelectorAll<HTMLElement>(':scope > *').forEach((child, index) => {
+          child.style.setProperty('--stagger-delay', `${(index + 1) * step}ms`);
+        });
+      }
+      observer.observe(el);
+    });
     return () => observer.disconnect();
   }, [pathname]);
 

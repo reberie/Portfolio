@@ -78,19 +78,18 @@ export default function RootLayout({
             __html: '<style>.fade-in,.stagger>*{opacity:1!important;transform:none!important}</style>',
           }}
         />
-        <Background />
-        {/* Fixed scrim that calms the particle field so text stays legible
-            everywhere — replaces the per-section background bands. */}
-        <div className="bg-scrim" aria-hidden />
-        <SkipLink />
-        <ScrollProgress />
-        <SmoothScroll>
-          <Nav />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-        </SmoothScroll>
+        <Background>
+          <div className="bg-scrim" aria-hidden />
+          <SkipLink />
+          <ScrollProgress />
+          <SmoothScroll>
+            <Nav />
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </SmoothScroll>
+        </Background>
         <ScrollReveal />
       </body>
     </html>

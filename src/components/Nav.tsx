@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { BackgroundToggle } from './Background';
 
 export default function Nav() {
   const pathname = usePathname();
@@ -53,6 +54,7 @@ export default function Nav() {
           </a>
         </div>
 
+        <BackgroundToggle />
         <button
           className={`nav__toggle${open ? ' active' : ''}`}
           aria-label="Toggle navigation"

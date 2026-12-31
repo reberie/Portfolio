@@ -2,13 +2,10 @@
 
 import { Component, type ReactNode } from 'react';
 
-type Props = { children: ReactNode };
+type Props = { children: ReactNode; fallback: ReactNode };
 type State = { hasError: boolean };
 
-/**
- * If WebGL is unavailable or the scene throws, render nothing — the hero
- * degrades gracefully to its ambient CSS glows instead of a blank screen.
- */
+/** Keep the lighter renderer available if the WebGL scene fails. */
 export default class CanvasErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 
@@ -23,6 +20,6 @@ export default class CanvasErrorBoundary extends Component<Props, State> {
   }
 
   render() {
-    return this.state.hasError ? null : this.props.children;
+    return this.state.hasError ? this.props.fallback : this.props.children;
   }
 }
